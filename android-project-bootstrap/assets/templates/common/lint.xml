@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Android Lint configuration for all modules. Prefer fixing issues over ignoring them; explain every ignore. -->
+<lint>
+    <!-- Version updates are handled by Dependabot and docs/TECH_STACK.md; Kotlin may be pinned on purpose
+         (see the comment in gradle/libs.versions.toml). -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+</lint>

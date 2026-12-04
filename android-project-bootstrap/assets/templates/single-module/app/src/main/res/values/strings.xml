@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">{{APP_NAME}}</string>
+
+    <!-- Home (sample feature, replace) -->
+    <string name="home_title">{{APP_NAME}}</string>
+    <string name="home_empty">Nothing here yet. Tap + to add your first item.</string>
+    <string name="home_add_item">Add item</string>
+    <string name="home_refresh">Refresh</string>
+    <string name="home_new_item_title">Item %1$d</string>
+    <string name="home_error_generic">Something went wrong. Please try again.</string>
+</resources>

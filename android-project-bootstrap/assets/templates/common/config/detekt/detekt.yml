@@ -14,6 +14,8 @@ complexity:
     ignorePrivate: true
 
 naming:
+  MatchingDeclarationName:
+    excludes: ['**/*Navigation.kt']   # route key + NavGraphBuilder/NavController extensions live together
   FunctionNaming:
     ignoreAnnotated: ['Composable']
   TopLevelPropertyNaming:
@@ -34,8 +36,7 @@ style:
   WildcardImport:
     active: true
 
-formatting:
-  active: false   # formatting is handled by Spotless/ktlint
+# Formatting is handled by Spotless/ktlint (the detekt-formatting plugin is intentionally not used).
 
 # Compose rules (io.nlopez.compose.rules)
 Compose:
