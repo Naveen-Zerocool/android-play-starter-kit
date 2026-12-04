@@ -52,7 +52,8 @@ quickly or just say "defaults". Skip anything they already told you.
 **Companion skills**: check whether Google's **Android skills**, Google's **Firebase skills** and Anthropic's
 **kotlin-lsp** plugin are already available (see `references/companion-skills.md` for how to check). In the same
 message, list the missing ones with one line on what each adds and their install commands, and ask whether the user
-wants them. Install nothing yourself without an explicit yes. Plugins take effect from the next session, so carry on
+wants them. For Android and Firebase skills (installed or not), also tell the user how to turn on auto-update for
+their marketplaces, which is off by default. Install or change nothing yourself without an explicit yes. Plugins take effect from the next session, so carry on
 with the bootstrap either way. If all three are present, don't mention them.
 
 Wait for the answers before generating anything.
@@ -182,7 +183,7 @@ Tell the user, briefly:
   and why, and anything in the skill's baseline that looks outdated (for the user to update; you did not edit it);
 - what was generated (agent files, docs, icons and splash, CI);
 - what was verified and what was not (for example, "build not run: no Android SDK found");
-- companion skills: which are installed, and the install commands for any the user still wants;
+- companion skills: which are installed, the install commands for any the user still wants, and the auto-update tip;
 - next steps: open in Android Studio, add `local.properties` if needed, and start on the first task in `docs/TASKS.md`.
 
 ## Rules while using this skill

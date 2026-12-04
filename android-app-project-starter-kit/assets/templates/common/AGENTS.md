@@ -61,6 +61,10 @@ user once (never install it without their yes):
 | Firebase skills (Google) | `/plugin marketplace add firebase/agent-skills`, then `/plugin install firebase@firebase` |
 | kotlin-lsp (Anthropic) | install JetBrains' `kotlin-lsp` on PATH, then `/plugin marketplace add anthropics/claude-plugins-official` and `/plugin install kotlin-lsp@claude-plugins-official` |
 
+Auto-update is on by default only for Anthropic's marketplace. Suggest the user turn it on for the Google ones:
+`/plugin` → Marketplaces → `android-skills` / `firebase` → enable auto-update (it's the user's setting; don't change it
+for them). Manual update: `claude plugin update <plugin>@<marketplace>`.
+
 Other agents: see https://developer.android.com/tools/agents/android-skills and
 https://firebase.google.com/docs/ai-assistance/agent-skills. If a command has changed, check those pages online.
 
