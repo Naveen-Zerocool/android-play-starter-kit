@@ -1,9 +1,9 @@
 ---
-name: android-project-bootstrap
+name: android-app-project-starter-kit
 description: Creates a new production-ready Android app project following current Google guidance and best practices (Kotlin, Jetpack Compose + Material 3, Hilt, Room, Retrofit, Coroutines/Flow, type-safe Navigation, version catalog, Detekt/Spotless, tests, GitHub Actions CI). Interviews the user about the app, scaffolds a single-module or multi-module (Now-in-Android style) structure, generates launcher icons in every size (adaptive, themed, legacy, Play 512px), splash and notification icon, writes AGENTS.md, CLAUDE.md, GEMINI.md, Copilot and Cursor agent files, PROJECT_STRUCTURE.md, DOC_UPDATE_RULES.md (which file to update for what), SPEC, CHANGELOG, TASKS and ADRs, then checks online for the latest versions, Google Android guidance and Play policy, confirms changes with the user, and initializes git. Use when the user wants to create, start, bootstrap, scaffold or set up a new Android app or Android project, or asks for an Android boilerplate/template. Not for iOS, KMP-only, or features in an existing app.
 ---
 
-# Android Project Bootstrap
+# Android App Project Starter Kit
 
 Create a new Android app that is consistent across all of the user's projects and ready for AI agents to work on.
 Scripts live in `scripts/` (relative to this file), templates in `assets/templates/`, and deeper guidance in
@@ -161,7 +161,7 @@ Do this for **every** new project, even if the baseline is recent. Work inside t
 ```bash
 git init -b main
 git add -A
-git commit -m "chore: bootstrap project from android-project-bootstrap skill"
+git commit -m "chore: bootstrap project from android-app-project-starter-kit skill"
 ```
 
 Before committing, check that `.gitignore` covers `local.properties`, `*.jks`/`*.keystore`, `build/`, `.gradle/`,

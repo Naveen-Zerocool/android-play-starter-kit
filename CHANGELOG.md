@@ -17,6 +17,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - `SKILL.md` workflow: templates are a dated baseline; after scaffolding the agent must research online, propose
   changes in a table, wait for the user's confirmation and apply them to the project folder only.
 - `scaffold.py` and `generate_assets.py` refuse to write inside the skill folder.
+- Renamed the skill from `android-project-bootstrap` to `android-app-project-starter-kit` (folder and `name`).
+  Reinstall it under the new folder name.
+
+### Fixed
+- `scaffold.py` creates the Gradle wrapper jar with `--no-validate-url`, so a slow connection to
+  services.gradle.org no longer skips the jar.
 
 ## [1.0.0] - 2026-12-04
 

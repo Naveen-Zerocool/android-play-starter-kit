@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold a new Android project from the android-project-bootstrap templates.
+"""Scaffold a new Android project from the android-app-project-starter-kit templates.
 
 Copies assets/templates/common + assets/templates/<layout>-module into --dir, fills {{PLACEHOLDERS}},
 expands path tokens and, by default, sets up the Gradle wrapper jar and generates branding assets.
@@ -128,10 +128,18 @@ def setup_wrapper_jar(project: Path) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, "settings.gradle.kts").write_text('rootProject.name = "wrapper"\n', encoding="utf-8")
         cmd = [gradle, "wrapper", "-q", "--no-daemon"] + (["--gradle-version", version] if version else [])
-        try:
-            subprocess.run(cmd, cwd=tmp, check=True, capture_output=True, text=True, timeout=600)
-        except (subprocess.SubprocessError, OSError) as exc:
-            return f"skipped (`gradle wrapper` failed: {exc})"
+        # Only the jar is needed (the properties come from the template), so skip the online check of the
+        # distribution URL, which fails on slow networks. Older Gradle versions don't know the flag: retry without it.
+        error: Exception | None = None
+        for extra in (["--no-validate-url"], []):
+            try:
+                subprocess.run(cmd + extra, cwd=tmp, check=True, capture_output=True, text=True, timeout=600)
+                error = None
+                break
+            except (subprocess.SubprocessError, OSError) as exc:
+                error = exc
+        if error is not None:
+            return f"skipped (`gradle wrapper` failed: {error})"
         jar = Path(tmp, "gradle", "wrapper", "gradle-wrapper.jar")
         if not jar.exists():
             return "skipped (gradle did not produce a wrapper jar)"

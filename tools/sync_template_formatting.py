@@ -2,7 +2,7 @@
 """Maintainer tool: copy ktlint/Spotless formatting from a generated project back into the templates.
 
 Workflow after editing Kotlin templates:
-  1. python android-project-bootstrap/scripts/scaffold.py --name "Habit Hero" --package com.example.habithero \
+  1. python android-app-project-starter-kit/scripts/scaffold.py --name "Habit Hero" --package com.example.habithero \
        --dir <tmp>/Sample --layout single
   2. (cd <tmp>/Sample && ./gradlew spotlessApply)
   3. python tools/sync_template_formatting.py --project <tmp>/Sample --layout single \
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "android-project-bootstrap" / "scripts"))
+sys.path.insert(0, str(ROOT / "android-app-project-starter-kit" / "scripts"))
 import scaffold  # noqa: E402
 
 

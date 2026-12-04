@@ -1,4 +1,4 @@
-# android-project-bootstrap — an AI-agent skill for new Android apps
+# android-app-project-starter-kit — an AI-agent skill for new Android apps
 
 A reusable **Agent Skill** that bootstraps a production-ready Android project the same way every time:
 
@@ -32,7 +32,7 @@ A reusable **Agent Skill** that bootstraps a production-ready Android project th
 ├── CHANGELOG.md                  # changes to the skill itself
 ├── LICENSE
 ├── tools/                        # maintainer scripts (not part of the installed skill)
-└── android-project-bootstrap/    # ← the installable skill
+└── android-app-project-starter-kit/    # ← the installable skill
     ├── SKILL.md                  # entry point the agent reads
     ├── scripts/                  # scaffold.py, check_versions.py, generate_assets.py, verify_structure.py
     ├── references/               # best-practice guides loaded on demand
@@ -46,19 +46,19 @@ front matter), so it works with any agent that supports skills.
 
 | Agent | Install location |
 |-------|------------------|
-| Claude Code (personal) | `~/.claude/skills/android-project-bootstrap/` |
-| Claude Code (one repo) | `<repo>/.claude/skills/android-project-bootstrap/` |
-| OpenAI Codex CLI | `~/.codex/skills/android-project-bootstrap/` |
+| Claude Code (personal) | `~/.claude/skills/android-app-project-starter-kit/` |
+| Claude Code (one repo) | `<repo>/.claude/skills/android-app-project-starter-kit/` |
+| OpenAI Codex CLI | `~/.codex/skills/android-app-project-starter-kit/` |
 | Gemini CLI / others | the agent's skills directory, or point the agent at `SKILL.md` |
 
 ```powershell
 # Windows (PowerShell): copy the skill into your personal Claude Code skills folder
-Copy-Item -Recurse -Force .\android-project-bootstrap "$HOME\.claude\skills\android-project-bootstrap"
+Copy-Item -Recurse -Force .\android-app-project-starter-kit "$HOME\.claude\skills\android-app-project-starter-kit"
 ```
 
 ```bash
 # macOS / Linux
-mkdir -p ~/.claude/skills && cp -R android-project-bootstrap ~/.claude/skills/
+mkdir -p ~/.claude/skills && cp -R android-app-project-starter-kit ~/.claude/skills/
 ```
 
 Or symlink it, so a `git pull` here updates every agent at once.
@@ -77,13 +77,13 @@ structure and makes the first git commit.
 You can also run the scripts directly:
 
 ```bash
-python android-project-bootstrap/scripts/scaffold.py --name "Habit Hero" --package com.example.habithero \
+python android-app-project-starter-kit/scripts/scaffold.py --name "Habit Hero" --package com.example.habithero \
     --dir ../HabitHero --layout multi --description "Track daily habits"
 cd ../HabitHero
 python tools/check_versions.py            # read-only report of newer versions
 python tools/generate_assets.py --project .
 cd -
-python android-project-bootstrap/scripts/verify_structure.py --project ../HabitHero
+python android-app-project-starter-kit/scripts/verify_structure.py --project ../HabitHero
 ```
 
 Requirements: Python 3.9+. Pillow is optional; without it only the vector icons are generated.
@@ -103,7 +103,7 @@ To build the generated project you need JDK 17+ and the Android SDK.
   `scaffold.py` re-sorts imports for each user's package, so the import order in the templates doesn't matter.
 - **Verification** (run for `--layout single` and `--layout multi`, preferably with a non-`com.` package):
   ```bash
-  python android-project-bootstrap/scripts/scaffold.py --name "Acme Notes" --package org.acme.notes --dir <tmp>/Acme --layout multi
-  python android-project-bootstrap/scripts/verify_structure.py --project <tmp>/Acme
+  python android-app-project-starter-kit/scripts/scaffold.py --name "Acme Notes" --package org.acme.notes --dir <tmp>/Acme --layout multi
+  python android-app-project-starter-kit/scripts/verify_structure.py --project <tmp>/Acme
   cd <tmp>/Acme && ./gradlew spotlessCheck detekt lint testDebugUnitTest assembleDebug
   ```
