@@ -50,6 +50,20 @@ The project started from a dated boilerplate. Versions, SDK levels and platform 
 4. **Record it**: `docs/TECH_STACK.md` (versions + "Last checked" date), `CHANGELOG.md`, and an ADR for
    policy-driven or significant changes. Bump compatible versions together and run the pre-commit check.
 
+## Recommended agent tooling
+
+These official add-ons make agents better at this project. If one is missing from your session, suggest it to the
+user once (never install it without their yes):
+
+| Add-on | Install (Claude Code) |
+|--------|-----------------------|
+| Android skills (Google) | `/plugin marketplace add android/skills`, then `/plugin install android-skills@android-skills` |
+| Firebase skills (Google) | `/plugin marketplace add firebase/agent-skills`, then `/plugin install firebase@firebase` |
+| kotlin-lsp (Anthropic) | install JetBrains' `kotlin-lsp` on PATH, then `/plugin marketplace add anthropics/claude-plugins-official` and `/plugin install kotlin-lsp@claude-plugins-official` |
+
+Other agents: see https://developer.android.com/tools/agents/android-skills and
+https://firebase.google.com/docs/ai-assistance/agent-skills. If a command has changed, check those pages online.
+
 ## Architecture rules (non-negotiable)
 
 - **MVVM + unidirectional data flow.** Each screen has a stateful `XxxScreen(viewModel = hiltViewModel())` overload

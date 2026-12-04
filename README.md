@@ -22,6 +22,8 @@ A reusable **Agent Skill** that bootstraps a production-ready Android project th
   standards online, shows you a proposal table, and applies only what you confirm.
 - **The skill stays untouched**: all changes go into the generated project. The scripts refuse to write into the
   skill folder, and the project gets its own copies of the tools in `tools/`.
+- **Suggests companion skills**: if Google's Android skills, Google's Firebase skills or the kotlin-lsp plugin are
+  missing, the agent offers their install commands (it never installs them without your OK).
 - **Git discipline**: the project is initialised with git, and agents are told to make one Conventional Commit per task.
 
 ## Repository layout

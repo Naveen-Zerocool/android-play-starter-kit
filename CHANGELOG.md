@@ -10,6 +10,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - `scripts/check_versions.py`: read-only online report comparing a project's catalog, Gradle wrapper and
   compileSdk/targetSdk with Google Maven, Maven Central, the Gradle Plugin Portal, Gradle and Google's SDK index.
 - `references/latest-guidelines.md`: official Android, Google Play and industry sources to check for every project.
+- Companion skills: the agent checks whether Google's Android skills, Google's Firebase skills and Anthropic's
+  kotlin-lsp plugin are available and suggests the missing ones with install commands (`references/companion-skills.md`,
+  plus a "Recommended agent tooling" section in the generated `AGENTS.md`). Nothing is installed without the user's yes.
 - Generated projects get `tools/check_versions.py` and `tools/generate_assets.py`, a `/check-updates` command and a
   "Keeping the project current" section in `AGENTS.md`.
 

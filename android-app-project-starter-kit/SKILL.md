@@ -49,6 +49,12 @@ quickly or just say "defaults". Skip anything they already told you.
 8. **Output folder** [a sibling folder of the current directory, named after the app in PascalCase]. It must be outside
    this skill's folder.
 
+**Companion skills**: check whether Google's **Android skills**, Google's **Firebase skills** and Anthropic's
+**kotlin-lsp** plugin are already available (see `references/companion-skills.md` for how to check). In the same
+message, list the missing ones with one line on what each adds and their install commands, and ask whether the user
+wants them. Install nothing yourself without an explicit yes. Plugins take effect from the next session, so carry on
+with the bootstrap either way. If all three are present, don't mention them.
+
 Wait for the answers before generating anything.
 
 ## Step 2 — Scaffold from the baseline
@@ -176,6 +182,7 @@ Tell the user, briefly:
   and why, and anything in the skill's baseline that looks outdated (for the user to update; you did not edit it);
 - what was generated (agent files, docs, icons and splash, CI);
 - what was verified and what was not (for example, "build not run: no Android SDK found");
+- companion skills: which are installed, and the install commands for any the user still wants;
 - next steps: open in Android Studio, add `local.properties` if needed, and start on the first task in `docs/TASKS.md`.
 
 ## Rules while using this skill
@@ -195,6 +202,7 @@ Tell the user, briefly:
 |------|-----------|
 | `references/architecture.md` | writing any app code; explaining layers, UDF, state |
 | `references/modularization.md` | choosing the layout; adding modules |
+| `references/companion-skills.md` | Step 1: checking for and suggesting Android skills, Firebase skills, kotlin-lsp |
 | `references/latest-guidelines.md` | Step 3: official sources to check online every time |
 | `references/tech-stack.md` | checking or bumping versions; compatibility rules; adding a dependency |
 | `references/code-style.md` | writing Kotlin/Compose; configuring lint |
