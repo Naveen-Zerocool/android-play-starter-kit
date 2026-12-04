@@ -1,5 +1,6 @@
 # Version catalog: the ONLY place for dependency versions.
-# Baseline checked against Google Maven / Maven Central on 2026-12-04; bumped at bootstrap: {{DATE}}.
+# Boilerplate baseline from 2026-12-04, NOT necessarily the latest: verify with `python tools/check_versions.py`
+# and confirm updates with the user before applying (AGENTS.md -> Keeping the project current). Bootstrapped: {{DATE}}.
 # Upgrade rules: docs/TECH_STACK.md
 
 [versions]

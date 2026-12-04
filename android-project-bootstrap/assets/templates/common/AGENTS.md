@@ -32,7 +32,23 @@ here. If you change a rule, change it **here**.
 | Static checks | `./gradlew spotlessCheck detekt lint` |
 | **Pre-commit check (run before every commit)** | `./gradlew spotlessApply detekt lint testDebugUnitTest assembleDebug` |
 | Release bundle | `./gradlew bundleRelease` |
-| Regenerate icons/splash | `python <skill>/scripts/generate_assets.py --project .` (see `docs/ASSETS.md`) |
+| Regenerate icons/splash | `python tools/generate_assets.py --project .` (see `docs/ASSETS.md`) |
+| Check for newer versions (read-only) | `python tools/check_versions.py` |
+
+## Keeping the project current
+
+The project started from a dated boilerplate. Versions, SDK levels and platform rules move fast, so:
+
+1. **Check online, not from memory.** Before upgrading anything, or when asked to "update"/"check for updates", run
+   `python tools/check_versions.py` and research the official sources (Android developer docs and behavior changes,
+   AGP/Gradle compatibility, Google Play target-API, Data safety and policy updates, OWASP MASVS, WCAG). Use the
+   `/check-updates` command if your agent supports it.
+2. **Propose, then wait.** Show the user a table (area · current · proposed · why/source link · risk), including the
+   versions you are holding back and why. Change nothing until the user confirms.
+3. **Apply only what was approved, in this repository only.** Never edit files outside this project folder (for
+   example the boilerplate/skill it was generated from).
+4. **Record it**: `docs/TECH_STACK.md` (versions + "Last checked" date), `CHANGELOG.md`, and an ADR for
+   policy-driven or significant changes. Bump compatible versions together and run the pre-commit check.
 
 ## Architecture rules (non-negotiable)
 
@@ -90,6 +106,7 @@ here. If you change a rule, change it **here**.
 
 - Don't edit generated assets by hand (`mipmap-*`, `ic_launcher_*`, `splash.xml`, `BrandColors.kt`). Edit
   `branding/` and regenerate.
-- Don't bump the AGP/Kotlin/Gradle versions alone. Check the compatibility notes in `docs/TECH_STACK.md` and update them all together.
+- Don't bump the AGP/Kotlin/Gradle versions alone, or without the user's confirmation. Check the compatibility notes in
+  `docs/TECH_STACK.md` and update them all together.
 - Don't disable lint/detekt rules to make a build pass. Fix the cause, or suppress locally with a comment that explains why.
 - Don't create new top-level folders or modules without updating `docs/PROJECT_STRUCTURE.md`.

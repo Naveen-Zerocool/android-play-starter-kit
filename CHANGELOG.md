@@ -6,6 +6,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+- `scripts/check_versions.py`: read-only online report comparing a project's catalog, Gradle wrapper and
+  compileSdk/targetSdk with Google Maven, Maven Central, the Gradle Plugin Portal, Gradle and Google's SDK index.
+- `references/latest-guidelines.md`: official Android, Google Play and industry sources to check for every project.
+- Generated projects get `tools/check_versions.py` and `tools/generate_assets.py`, a `/check-updates` command and a
+  "Keeping the project current" section in `AGENTS.md`.
+
+### Changed
+- `SKILL.md` workflow: templates are a dated baseline; after scaffolding the agent must research online, propose
+  changes in a table, wait for the user's confirmation and apply them to the project folder only.
+- `scaffold.py` and `generate_assets.py` refuse to write inside the skill folder.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

@@ -30,6 +30,25 @@ from xml.sax.saxutils import escape as _xml_escape
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES = SKILL_DIR / "assets" / "templates"
+# Scripts copied into every project as tools/ so it is self-contained.
+PROJECT_TOOLS = ("check_versions.py", "generate_assets.py")
+
+
+def inside_skill_folder(path: Path) -> bool:
+    """True if `path` is an Agent Skill folder (or inside one, or a repo that holds one).
+
+    The skill is a read-only boilerplate: generated projects and their assets must never be
+    written into it. Projects are updated in their own folder only.
+    """
+    for p in (path, *path.parents):
+        if (p / "SKILL.md").is_file():
+            return True
+        try:
+            if p.is_dir() and any((c / "SKILL.md").is_file() for c in p.iterdir() if c.is_dir()):
+                return True
+        except OSError:
+            pass
+    return False
 PLACEHOLDER_RE = re.compile(r"\{\{([A-Z][A-Z0-9_]*)\}\}")
 PACKAGE_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$")
 TEXT_SUFFIXES = {
@@ -296,6 +315,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--min-sdk must be between 21 and the --compile-sdk major level")
 
     dest = Path(args.dir).expanduser().resolve()
+    if inside_skill_folder(dest):
+        print(f"error: {dest} is inside the skill folder. The skill is a read-only boilerplate; "
+              "create the project in its own folder outside the skill.", file=sys.stderr)
+        return 2
     if dest.exists() and any(dest.iterdir()) and not args.force:
         print(f"error: {dest} is not empty (use --force to write into it anyway)", file=sys.stderr)
         return 2
@@ -305,6 +328,12 @@ def main(argv: list[str] | None = None) -> int:
     created: list[Path] = []
     copy_tree(TEMPLATES / "common", dest, values, created)
     copy_tree(TEMPLATES / LAYOUTS[args.layout]["folder"], dest, values, created)
+
+    tools = dest / "tools"
+    tools.mkdir(exist_ok=True)
+    for script in PROJECT_TOOLS:
+        shutil.copy2(Path(__file__).resolve().parent / script, tools / script)
+        created.append(tools / script)
 
     gradlew = dest / "gradlew"
     if gradlew.exists():
@@ -323,7 +352,8 @@ def main(argv: list[str] | None = None) -> int:
         print("\nGenerating branding assets...")
         generate_assets.main(["--project", str(dest)])
 
-    print("\nNext: edit branding/, fill docs/SPEC.md + docs/TASKS.md, run verify_structure.py, then git init.")
+    print("\nNext: run tools/check_versions.py and research the latest guidelines, confirm changes with the user,")
+    print("then edit branding/, fill docs/SPEC.md + docs/TASKS.md, run verify_structure.py and git init.")
     return 0
 
 

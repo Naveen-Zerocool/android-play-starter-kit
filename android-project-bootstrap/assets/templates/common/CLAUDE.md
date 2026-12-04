@@ -7,5 +7,6 @@ All project instructions for AI agents live in [AGENTS.md](AGENTS.md). Read it f
 Do not add rules here; add them to AGENTS.md so every agent sees them.
 
 Claude-specific notes:
-- Project slash commands live in `.claude/commands/` (`/add-feature`, `/add-screen`, `/update-docs`, `/release`).
+- Project slash commands live in `.claude/commands/` (`/add-feature`, `/add-screen`, `/update-docs`,
+  `/check-updates`, `/release`).
 - Shared permission settings are in `.claude/settings.json`. Personal overrides go in `.claude/settings.local.json` (git-ignored).

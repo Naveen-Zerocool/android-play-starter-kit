@@ -13,7 +13,7 @@ All launcher icons, the splash screen, the notification icon and the brand color
 ## Regenerate
 
 ```bash
-python <path-to-skill>/android-project-bootstrap/scripts/generate_assets.py --project .
+python tools/generate_assets.py --project .
 ```
 
 Pillow (`pip install pillow`) is needed for the PNG/WebP outputs. Without it, only the vector/XML assets are written.

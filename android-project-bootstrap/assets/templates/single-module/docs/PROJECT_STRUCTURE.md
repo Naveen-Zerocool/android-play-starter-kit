@@ -15,6 +15,7 @@ Base package: `{{PACKAGE}}` → `app/src/main/java/{{PACKAGE_PATH}}/`
 ├── app/                       # the Android application module (all code lives here)
 ├── branding/                  # icon + color sources; generated outputs in branding/out/
 ├── config/detekt/detekt.yml   # static analysis config
+├── tools/                     # check_versions.py (online version check), generate_assets.py (icons/splash)
 ├── docs/                      # SPEC, TASKS, PROJECT_STRUCTURE, DOC_UPDATE_RULES, ADRs, …
 ├── gradle/                    # libs.versions.toml (all versions), wrapper
 ├── .github/                   # CI workflow, PR template, Dependabot, Copilot instructions

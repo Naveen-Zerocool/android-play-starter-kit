@@ -29,6 +29,10 @@ Accompanist modules that are now in Compose, `findViewById`/XML layouts for new 
 
 ## Baseline versions (checked 2026-12-04)
 
+These are the boilerplate's starting point, **not** a promise of the latest versions. For every project, run
+`tools/check_versions.py`, check the sources in `references/latest-guidelines.md`, propose the updates to the user and
+apply the confirmed ones in the project only. Do not edit this table from a project session; tell the user if it is stale.
+
 | Item | Version |
 |------|---------|
 | Gradle | 9.9.3 |

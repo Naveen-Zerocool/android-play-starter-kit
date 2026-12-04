@@ -11,6 +11,7 @@
       "Bash(./gradlew lintDebug:*)",
       "Bash(./gradlew tasks:*)",
       "Bash(./gradlew dependencies:*)",
+      "Bash(python tools/check_versions.py:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)"

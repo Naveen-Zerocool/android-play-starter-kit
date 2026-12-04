@@ -19,6 +19,7 @@ Base package: `{{PACKAGE}}`. Each module's namespace is `{{PACKAGE}}.<path>`, e.
 ├── feature/                   # one module per feature (UI + ViewModel)
 ├── branding/                  # icon + color sources; generated outputs in branding/out/
 ├── config/detekt/detekt.yml   # static analysis config
+├── tools/                     # check_versions.py (online version check), generate_assets.py (icons/splash)
 ├── docs/                      # SPEC, TASKS, PROJECT_STRUCTURE, DOC_UPDATE_RULES, ADRs, …
 ├── gradle/                    # libs.versions.toml (all versions + convention plugin ids), wrapper
 ├── .github/ .claude/ .cursor/ # CI + agent configuration

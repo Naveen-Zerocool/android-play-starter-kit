@@ -3,6 +3,10 @@
 Versions live in [`gradle/libs.versions.toml`](../gradle/libs.versions.toml). This file explains **why** each choice
 was made and how to upgrade safely. Last checked: {{DATE}}.
 
+The project started from a dated boilerplate baseline. Check for updates with `python tools/check_versions.py`
+plus the official release notes, propose them to the user, and apply only what they confirm
+(see `AGENTS.md` → Keeping the project current).
+
 | Concern | Library | Notes |
 |---------|---------|-------|
 | Language | Kotlin (built into AGP 9+) | JVM target 17 |

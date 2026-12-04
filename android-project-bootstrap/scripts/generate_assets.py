@@ -21,6 +21,23 @@ import re
 import sys
 from pathlib import Path
 
+
+def inside_skill_folder(path: Path) -> bool:
+    """True if `path` is an Agent Skill folder (or inside one, or a repo that holds one).
+
+    The skill is a read-only boilerplate: generated projects and their assets must never be
+    written into it. Projects are updated in their own folder only.
+    """
+    for p in (path, *path.parents):
+        if (p / "SKILL.md").is_file():
+            return True
+        try:
+            if p.is_dir() and any((c / "SKILL.md").is_file() for c in p.iterdir() if c.is_dir()):
+                return True
+        except OSError:
+            pass
+    return False
+
 try:  # Pillow is optional
     from PIL import Image, ImageDraw
 except ImportError:  # pragma: no cover
@@ -503,6 +520,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     project = Path(args.project).expanduser().resolve()
+    if inside_skill_folder(project):
+        print(f"error: {project} is inside the skill folder. Run this on a generated project, "
+              "never on the skill's templates.", file=sys.stderr)
+        return 2
     branding = project / "branding"
     brand_file = branding / "brand.json"
     path_file = branding / "icon_foreground.path"
