@@ -1,0 +1,56 @@
+# Detekt configuration: built on top of the default config (buildUponDefaultConfig = true).
+# Only overrides live here. Suppress locally with @Suppress("RuleName") + a comment explaining why.
+
+complexity:
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 10
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: ['Preview', 'PreviewLightDark']
+    ignorePrivate: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated: ['Composable', 'Preview', 'PreviewLightDark']
+    excludes: ['**/test/**', '**/androidTest/**', '**/theme/**', '**/designsystem/**']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview', 'PreviewLightDark']
+  ForbiddenComment:
+    active: false
+  MaxLineLength:
+    maxLineLength: 120
+  WildcardImport:
+    active: true
+
+formatting:
+  active: false   # formatting is handled by Spotless/ktlint
+
+# Compose rules (io.nlopez.compose.rules)
+Compose:
+  ModifierMissing:
+    active: true
+  ViewModelForwarding:
+    active: true
+  ViewModelInjection:
+    active: true
+  ComposableParamOrder:
+    active: true
+  MutableParams:
+    active: true
+  CompositionLocalAllowlist:
+    active: true
+    allowedCompositionLocals: LocalBrandColors
+  PreviewPublic:
+    active: true

@@ -1,0 +1,13 @@
+{
+  "app_name": "{{APP_NAME}}",
+  "primary": "#3F51B5",
+  "secondary": "#5C6BC0",
+  "tertiary": "#FF7043",
+  "icon_background": "#3F51B5",
+  "icon_background_end": "#283593",
+  "icon_foreground": "#FFFFFF",
+  "splash_background_light": "#FFFFFF",
+  "splash_background_dark": "#121212",
+  "fill_type": "evenOdd",
+  "legacy_shape": "squircle"
+}

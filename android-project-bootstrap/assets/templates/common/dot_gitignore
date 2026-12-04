@@ -1,0 +1,37 @@
+# Gradle / build output
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Local configuration & secrets (never commit)
+local.properties
+secrets.properties
+keystore.properties
+*.jks
+*.keystore
+google-services.json
+
+# IDE
+.idea/*
+!.idea/codeStyles/
+!.idea/copyright/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Agents (personal settings)
+.claude/settings.local.json
+
+# Logs
+*.log

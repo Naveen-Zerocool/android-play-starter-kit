@@ -1,0 +1,9 @@
+---
+description: Project rules for {{APP_NAME}} (Android, Kotlin, Compose)
+alwaysApply: true
+---
+
+All project instructions for AI agents live in `AGENTS.md` at the repository root. Read and follow it, along with
+`docs/PROJECT_STRUCTURE.md` (where code goes) and `docs/DOC_UPDATE_RULES.md` (which docs to update for each change).
+
+Do not duplicate rules here; add them to `AGENTS.md`.
