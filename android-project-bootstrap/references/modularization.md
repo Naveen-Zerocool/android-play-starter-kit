@@ -18,7 +18,7 @@ app/src/main/java/<package>/
 ├── navigation/        AppNavHost + route definitions
 ├── ui/theme/          Material 3 theme
 ├── ui/components/     shared composables
-├── ui/<feature>/      Route, Screen, ViewModel, UiState per feature
+├── ui/<feature>/      Navigation, Screen, ViewModel, UiState per feature
 ├── domain/model/      immutable domain models
 ├── domain/usecase/    optional use cases
 ├── data/repository/   repository interfaces + implementations
@@ -43,7 +43,7 @@ core/data/              repositories (interfaces + offline-first implementations
 core/designsystem/      theme, colors, typography, reusable UI-kit components (no feature knowledge)
 core/ui/                composables that know domain models (cards, list items)
 core/testing/           fakes, test rules (MainDispatcherRule), test data
-feature/<name>/         one module per feature: Route/Screen/ViewModel/navigation
+feature/<name>/         one module per feature: Screen/ViewModel/UiState + navigation/
 ```
 
 ### Dependency rules

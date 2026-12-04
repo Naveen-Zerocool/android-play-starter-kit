@@ -45,12 +45,19 @@ the AGP version, and KSP has to support the Kotlin version). Note the versions; 
 
 ```bash
 python scripts/scaffold.py --name "<App Name>" --package <app.id> --dir <output-folder> \
-    --layout <single|multi> --min-sdk <26> --description "<one-line pitch>"
+    --layout <single|multi> --min-sdk <26> --compile-sdk <37.1> --description "<one-line pitch>"
 ```
 
-The script copies `assets/templates/common` plus the layout folder, fills the `{{PLACEHOLDERS}}`, turns `__package__`
-path segments into package directories, and prints the created tree. It refuses to write into a non-empty folder
-unless `--force` is given. Never use `--force` on a folder that has user work in it without asking.
+The script:
+- copies `assets/templates/common` plus the layout folder and fills the `{{PLACEHOLDERS}}`;
+- turns `__package__` path segments into package directories and sorts Kotlin imports for the real package (so
+  `spotlessCheck` passes);
+- creates `gradle/wrapper/gradle-wrapper.jar` by running `gradle wrapper` in a temporary folder, using `gradle` from
+  PATH or the newest distribution in `~/.gradle/wrapper/dists`;
+- runs `generate_assets.py` once with the default brand, so the project builds immediately.
+
+It refuses to write into a non-empty folder unless `--force` is given. Never use `--force` on a folder that has user
+work in it without asking. `--compile-sdk` accepts a minor API level (`37.1`); `targetSdk` gets the major level.
 
 ## Step 4 — Branding and assets
 
@@ -62,13 +69,13 @@ unless `--force` is given. Never use `--force` on a folder that has user work in
    use roughly 24–84. Allowed commands are `M L H V C S Q T Z` (upper or lower case); `A` (arcs) is **not allowed**, so
    write circles as 4 cubic curves. Make it simple, bold, recognisable at 48 px and a single color. Use even-odd fill
    (`"fill_type": "evenOdd"` in brand.json) to cut holes. See `references/branding-assets.md` for glyph recipes.
-3. Run:
+3. Re-run the generator:
    ```bash
    python scripts/generate_assets.py --project <output-folder>
    ```
    This writes the adaptive and monochrome (themed) launcher icons, legacy `mipmap-*dpi` WebP icons in every density,
    `branding/out/play_store_icon_512.png`, the splash-screen theme, the notification icon, and the brand colors in
-   `colors.xml` and the Compose `Color.kt`. If Pillow is missing, ask the user before running `pip install pillow`. If
+   `colors.xml` and `BrandColors.kt`. It warns if the glyph leaves the safe zone or the contrast is too low. If Pillow is missing, ask the user before running `pip install pillow`. If
    they decline, the script still writes every vector/XML asset and lists the raster files it skipped.
 4. Open `branding/out/preview.png` with your image viewer/Read tool and check that the icon looks right. Iterate on
    the path if needed.
@@ -85,18 +92,28 @@ unless `--force` is given. Never use `--force` on a folder that has user work in
 - Remove whatever the user does not need. For example, with no network, delete the network module or package and its
   dependencies, the INTERNET permission and `network_security_config.xml`, then update `PROJECT_STRUCTURE.md` to match.
 
-## Step 6 — Gradle wrapper and verification
+## Step 6 — Verification
 
-1. Gradle wrapper (the template ships `gradlew`, `gradlew.bat` and `gradle-wrapper.properties`, but not the binary
-   `gradle-wrapper.jar`):
-   - If `gradle` is on PATH: `gradle wrapper --gradle-version <latest>` inside the project.
-   - Otherwise, if `~/.gradle/wrapper/dists/gradle-<v>-bin/*/gradle-<v>/bin/gradle(.bat)` exists, run that.
-   - Otherwise, tell the user to open the folder in Android Studio once; it creates the wrapper jar on sync.
+1. Gradle wrapper jar: `scaffold.py` reports whether it created one. If it was skipped because no Gradle was found,
+   tell the user to open the folder in Android Studio once (sync creates the jar), or to run `gradle wrapper` there.
+   If you changed the Gradle version in Step 5, also update `distributionUrl` in `gradle-wrapper.properties`.
 2. `python scripts/verify_structure.py --project <output-folder>`: this checks the required files, that no
    placeholders are left, the icon densities and the agent files. Fix any errors it reports.
 3. If the wrapper exists and an Android SDK is installed (`ANDROID_HOME` or `local.properties`), run
-   `./gradlew spotlessApply assembleDebug testDebugUnitTest lint detekt` (on Windows use `gradlew.bat`). Fix any
-   failures. If you cannot build, say so plainly in your summary; do not claim the build passed.
+   `./gradlew spotlessApply` and then the CI command
+   `./gradlew spotlessCheck detekt lint testDebugUnitTest assembleDebug` (on Windows use `gradlew.bat`). Fix any
+   failures. The first run downloads dependencies and takes a few minutes, so run it in the background if your tool
+   has a timeout. If you cannot build, say so plainly in your summary; do not claim the build passed.
+
+### Troubleshooting
+
+| Symptom | Fix |
+|---------|-----|
+| `checkDebugAarMetadata`: "requires … compile against version 37.1" | Set `app.compileSdk` in `gradle.properties` to the level it names |
+| `hiltJavaCompile…`: "Metadata instance has version X, maximum supported version is Y" | Hilt does not support that Kotlin yet: use the newest Kotlin Y.x in `libs.versions.toml` |
+| Robolectric: "Failed to fetch maven artifact … PKIX path building failed" | A proxy or antivirus is intercepting HTTPS. Have the test JVM trust the OS store, e.g. set `JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStoreType=Windows-ROOT` on Windows (`KeychainStore` on macOS) |
+| `spotlessCheck` fails after you edit code | Run `./gradlew spotlessApply` |
+| SDK location not found | Create `local.properties` with `sdk.dir=…`, or set `ANDROID_HOME` |
 
 ## Step 7 — Git
 

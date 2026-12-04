@@ -7,7 +7,7 @@ was made and how to upgrade safely. Last checked: {{DATE}}.
 |---------|---------|-------|
 | Language | Kotlin (built into AGP 9+) | JVM target 17 |
 | UI | Jetpack Compose (BOM) + Material 3 | Edge-to-edge, dynamic color |
-| DI | Hilt + KSP | `hilt-navigation-compose` / `hilt-lifecycle-viewmodel-compose` for `hiltViewModel()` |
+| DI | Hilt + KSP | `hilt-lifecycle-viewmodel-compose` for `hiltViewModel()` |
 | Async | Coroutines + Flow | Dispatchers injected |
 | Navigation | Navigation Compose (type-safe routes) | Routes are `@Serializable` |
 | Database | Room + KSP | Schemas exported to `schemas/` |

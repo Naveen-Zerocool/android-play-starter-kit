@@ -12,7 +12,7 @@ Base: the [Kotlin coding conventions](https://kotlinlang.org/docs/coding-convent
 - Visibility: keep it as narrow as possible. Use `internal` for module-private classes in multi-module projects.
 - No `!!` in production code. Handle null explicitly.
 - Name classes and functions by what they are: `XxxRepository`, `DefaultXxxRepository` / `OfflineFirstXxxRepository`,
-  `XxxDao`, `XxxEntity`, `NetworkXxx`, `XxxViewModel`, `XxxUiState`, `XxxScreen`, `XxxRoute`.
+  `XxxDao`, `XxxEntity`, `NetworkXxx`, `XxxViewModel`, `XxxUiState`, `XxxScreen` (stateful + stateless overloads), `XxxRoute` (navigation key).
 - One public top-level class per file. The file name matches the class.
 - Write constants as `UPPER_SNAKE_CASE` in a `companion object` or at top level as `private const val`.
 - Use KDoc for public APIs of `core` modules. Comments explain *why*, not *what*.

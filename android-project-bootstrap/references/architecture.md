@@ -36,16 +36,20 @@ class HomeViewModel @Inject constructor(repo: ItemRepository) : ViewModel() {
     fun onItemClick(id: String) { /* launch in viewModelScope */ }
 }
 
-@Composable
-fun HomeRoute(onOpen: (String) -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
+@Composable                                              // stateful overload: wires the ViewModel
+fun HomeScreen(onOpen: (String) -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(state = state, onItemClick = onOpen)       // stateless, previewable, testable
+    HomeScreen(uiState = state, onItemClick = onOpen, modifier = modifier)
 }
+
+@Composable                                              // stateless overload: previewable, testable
+fun HomeScreen(uiState: HomeUiState, onItemClick: (String) -> Unit, modifier: Modifier = Modifier) { /* UI */ }
 ```
 
 Rules:
-- Split each screen into a **Route** (stateful: gets the ViewModel and collects state) and a **Screen**
-  (stateless: takes state plus lambdas). Write previews and UI tests against the Screen.
+- Give each screen two overloads: a **stateful** `XxxScreen(viewModel = hiltViewModel())` that collects state, and a
+  **stateless** `XxxScreen(uiState, onXxx…)`. Write previews and UI tests against the stateless one. The name
+  `XxxRoute` is reserved for the `@Serializable` navigation key.
 - The ViewModel exposes **one** `StateFlow<UiState>` and public functions for events. Never expose `MutableStateFlow`.
 - Collect with `collectAsStateWithLifecycle()`. Use `stateIn(WhileSubscribed(5_000))`.
 - Handle one-off effects (navigation, snackbars) as **state** that the UI consumes and then acknowledges, or as
@@ -75,11 +79,11 @@ Rules:
 @Serializable data object HomeRoute
 @Serializable data class DetailRoute(val id: String)
 
-fun NavGraphBuilder.homeScreen(onOpen: (String) -> Unit) = composable<HomeRoute> { HomeRoute(onOpen) }
+fun NavGraphBuilder.homeScreen(onOpen: (String) -> Unit) = composable<HomeRoute> { HomeScreen(onOpen) }
 fun NavController.navigateToDetail(id: String) = navigate(DetailRoute(id))
 ```
 
-- Each feature exposes a `NavGraphBuilder.xxxScreen(...)` extension and a `NavController.navigateToXxx(...)` extension.
+- Each feature keeps its key and extensions in `XxxNavigation.kt`: a `NavGraphBuilder.xxxScreen(...)` extension and a `NavController.navigateToXxx(...)` extension.
   The app module wires them together in `AppNavHost`.
 - Pass only IDs in arguments, never whole objects. The destination's ViewModel reads them with `savedStateHandle.toRoute<DetailRoute>()`.
 

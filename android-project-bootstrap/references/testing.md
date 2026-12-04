@@ -12,11 +12,15 @@
 ## Principles
 
 - **Fakes over mocks.** Every repository interface gets a `FakeXxxRepository` (in `core/testing` for multi-module, in
-  `src/test/.../fake` for single-module) that is backed by a `MutableStateFlow`. Use MockK only for things you cannot fake.
+  `app/src/test/.../data/repository/` for single-module) that is backed by a `MutableStateFlow`. Use MockK only for things you cannot fake.
 - Inject dispatchers, and replace `Dispatchers.Main` with `MainDispatcherRule` (a `UnconfinedTestDispatcher`).
+  **Create the ViewModel in `@Before`, not in a property initializer.** Property initializers run before JUnit rules,
+  so `viewModelScope` would silently fall back to a real dispatcher and the tests would become racy.
+- Compose tests use `androidx.compose.ui.test.junit4.v2.createComposeRule` (the v1 rule is deprecated). The v2 rule
+  uses `StandardTestDispatcher`, so call `waitForIdle()` where effects must run before you assert.
 - Test the ViewModel's `uiState` with Turbine (`viewModel.uiState.test { ... }`) or with `backgroundScope.launch { collect }`
   plus `runTest`.
-- Test the stateless `Screen` composables, not the Routes: set the state, then assert on nodes using `onNodeWithText`
+- Test the stateless `XxxScreen(uiState, …)` overload, not the ViewModel-wired one: set the state, then assert on nodes using `onNodeWithText`
   and `onNodeWithContentDescription`.
 - Test Room DAOs with `Room.inMemoryDatabaseBuilder` (instrumented, or Robolectric).
 - Name tests `` `given X when Y then Z`() `` or `methodName_condition_expectedResult`.
@@ -28,10 +32,15 @@
 class HomeViewModelTest {
     @get:Rule val mainDispatcherRule = MainDispatcherRule()
     private val repository = FakeItemRepository()
+    private lateinit var viewModel: HomeViewModel
+
+    @Before
+    fun setUp() {
+        viewModel = HomeViewModel(repository)
+    }
 
     @Test
     fun `emits items from repository`() = runTest {
-        val viewModel = HomeViewModel(repository)
         viewModel.uiState.test {
             assertThat(awaitItem().isLoading).isTrue()
             repository.emit(listOf(sampleItem))

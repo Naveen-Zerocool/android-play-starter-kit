@@ -36,8 +36,9 @@ here. If you change a rule, change it **here**.
 
 ## Architecture rules (non-negotiable)
 
-- **MVVM + unidirectional data flow.** A screen is `XxxRoute` (gets its ViewModel and collects state) plus `XxxScreen`
-  (stateless; takes state and `onXxx` lambdas). The ViewModel exposes one `StateFlow<XxxUiState>`.
+- **MVVM + unidirectional data flow.** Each screen has a stateful `XxxScreen(viewModel = hiltViewModel())` overload
+  (collects state) and a stateless `XxxScreen(uiState, onXxx…)` overload (previews/tests). The ViewModel exposes one
+  `StateFlow<XxxUiState>`. `XxxRoute` is the `@Serializable` navigation key in `XxxNavigation.kt`.
 - **Layers**: UI → (optional domain use cases) → data repositories → data sources (Room / Retrofit / DataStore).
   The UI never touches DAOs, Retrofit or DataStore directly.
 - **Offline-first**: repositories expose `Flow` from Room as the single source of truth and sync the network into it.
@@ -53,7 +54,7 @@ here. If you change a rule, change it **here**.
 
 - Kotlin style per `.editorconfig` (ktlint via Spotless) and `config/detekt/detekt.yml`. No `!!`, no wildcard imports.
 - Names: `XxxRepository` / `OfflineFirstXxxRepository`, `XxxDao`, `XxxEntity`, `NetworkXxx`, `XxxViewModel`,
-  `XxxUiState`, `XxxScreen`, `XxxRoute`.
+  `XxxUiState`, `XxxScreen`, `XxxRoute` (navigation key), `XxxNavigation.kt`.
 - Every public composable takes `modifier: Modifier = Modifier`. Each screen gets light/dark previews.
 - Accessibility: content descriptions, 48dp touch targets, contrast. RTL-safe (`start`/`end`).
 - Never commit secrets. Use `secrets.properties` (git-ignored) → `BuildConfig`.

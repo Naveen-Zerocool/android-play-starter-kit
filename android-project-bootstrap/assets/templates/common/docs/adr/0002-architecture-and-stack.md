@@ -21,5 +21,5 @@ extend predictably.
 ## Consequences
 
 - One consistent pattern for every feature, documented in `AGENTS.md` and `docs/PROJECT_STRUCTURE.md`.
-- Some boilerplate per screen (Route/Screen/ViewModel/UiState), accepted in exchange for testability.
+- Some boilerplate per screen (Navigation/Screen/ViewModel/UiState), accepted in exchange for testability.
 - Upgrades must keep AGP/Kotlin/KSP/Hilt compatible; see `docs/TECH_STACK.md`.

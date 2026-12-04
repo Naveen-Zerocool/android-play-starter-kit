@@ -2,6 +2,8 @@
 
 A reusable **Agent Skill** that bootstraps a production-ready Android project the same way every time:
 
+- **Verified**: both layouts are generated and built with the exact CI command
+  (`spotlessCheck detekt lint testDebugUnitTest assembleDebug`): no compiler warnings, no lint issues, tests green.
 - **Modern stack**: Kotlin, Jetpack Compose + Material 3, Hilt, Room, Retrofit + kotlinx.serialization,
   Coroutines/Flow, type-safe Navigation Compose, DataStore, version catalog, KSP, Detekt, Spotless/ktlint,
   JUnit/Turbine/Robolectric/Compose UI tests, GitHub Actions CI.
@@ -24,6 +26,7 @@ A reusable **Agent Skill** that bootstraps a production-ready Android project th
 ├── README.md                     # this file
 ├── CHANGELOG.md                  # changes to the skill itself
 ├── LICENSE
+├── tools/                        # maintainer scripts (not part of the installed skill)
 └── android-project-bootstrap/    # ← the installable skill
     ├── SKILL.md                  # entry point the agent reads
     ├── scripts/                  # scaffold.py, generate_assets.py, verify_structure.py
@@ -77,10 +80,20 @@ python android-project-bootstrap/scripts/verify_structure.py --project ../HabitH
 Requirements: Python 3.9+. Pillow is optional; without it only the vector icons are generated.
 To build the generated project you need JDK 17+ and the Android SDK.
 
-## Updating the skill
+## Maintaining the skill
 
-- The library versions in `assets/templates/common/gradle/libs.versions.toml` were checked on the date shown in
-  `CHANGELOG.md`. The skill tells agents to bump them to the latest stable versions on every new project. When you
-  bump them here, add a CHANGELOG entry.
-- Edit the templates and run the verification steps in `CONTRIBUTING`-style order:
-  scaffold → generate assets → verify → `gradlew assembleDebug testDebugUnitTest`.
+- **Versions**: `assets/templates/common/gradle/libs.versions.toml` is a dated baseline (see `CHANGELOG.md`). The skill
+  tells agents to bump it to the latest stable, compatible versions for every new project. When you bump the baseline
+  here, add a CHANGELOG entry and re-run the verification below.
+- **Kotlin templates** must pass `spotlessCheck`. After editing them, generate a sample project, run
+  `./gradlew spotlessApply` in it, and copy the formatting back:
+  ```bash
+  python tools/sync_template_formatting.py --project <sample> --layout single --name "Habit Hero" --package com.example.habithero
+  ```
+  `scaffold.py` re-sorts imports for each user's package, so the import order in the templates doesn't matter.
+- **Verification** (run for `--layout single` and `--layout multi`, preferably with a non-`com.` package):
+  ```bash
+  python android-project-bootstrap/scripts/scaffold.py --name "Acme Notes" --package org.acme.notes --dir <tmp>/Acme --layout multi
+  python android-project-bootstrap/scripts/verify_structure.py --project <tmp>/Acme
+  cd <tmp>/Acme && ./gradlew spotlessCheck detekt lint testDebugUnitTest assembleDebug
+  ```

@@ -23,12 +23,12 @@ Then open `branding/out/preview.png` to review the result.
 
 | Output | Used for |
 |--------|----------|
-| `{{RES_DIR}}/mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml` | Adaptive launcher icon (Android 8+), with a monochrome layer for themed icons (Android 13+) |
+| `{{RES_DIR}}/mipmap-anydpi/ic_launcher.xml`, `ic_launcher_round.xml` (in `mipmap-anydpi-v26` when minSdk < 26) | Adaptive launcher icon (Android 8+), with a monochrome layer for themed icons (Android 13+) |
 | `{{RES_DIR}}/drawable/ic_launcher_foreground.xml`, `_background.xml`, `_monochrome.xml` | Adaptive icon layers |
 | `{{RES_DIR}}/mipmap-{mdpi…xxxhdpi}/ic_launcher.webp`, `ic_launcher_round.webp` | Legacy icons: 48, 72, 96, 144, 192 px |
-| `{{RES_DIR}}/drawable/ic_splash.xml`, `values/splash.xml`, `values-night/splash.xml` | Android 12+ splash screen via `core-splashscreen` (`Theme.App.Starting`) |
+| `{{RES_DIR}}/drawable/ic_splash.xml`, `values/splash.xml` | Android 12+ splash screen via `core-splashscreen` (`Theme.App.Starting`) |
 | `{{RES_DIR}}/drawable/ic_stat_notification.xml` | Notification small icon (white silhouette) |
-| `{{RES_DIR}}/values/colors.xml`, `BrandColors.kt` | Brand colors for XML and the Compose theme |
+| `{{RES_DIR}}/values/colors.xml`, `values-night/colors.xml`, `BrandColors.kt` | Brand colors and light/dark splash backgrounds for XML; seed colors for the Compose theme |
 | `branding/out/play_store_icon_512.png` | Google Play hi-res icon (512×512, 32-bit PNG) |
 | `branding/out/preview.png` | Contact sheet for review |
 

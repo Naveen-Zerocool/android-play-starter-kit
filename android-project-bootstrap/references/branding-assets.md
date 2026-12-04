@@ -62,12 +62,12 @@ three `M…Z` subpaths with nonZero fill).
 | `res/drawable/ic_launcher_foreground.xml` | adaptive icon foreground (vector) |
 | `res/drawable/ic_launcher_background.xml` | adaptive icon background (solid or gradient vector) |
 | `res/drawable/ic_launcher_monochrome.xml` | themed icon layer (Android 13+) |
-| `res/mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml` | adaptive icon definitions |
+| `res/mipmap-anydpi/ic_launcher.xml`, `ic_launcher_round.xml` (`mipmap-anydpi-v26` when minSdk < 26) | adaptive icon definitions |
 | `res/mipmap-{m,h,xh,xxh,xxxh}dpi/ic_launcher.webp`, `ic_launcher_round.webp` | legacy icons, 48/72/96/144/192 px |
-| `res/drawable/ic_splash.xml` | splash icon (foreground glyph sized for the 240dp splash mask) |
-| `res/values/splash.xml`, `res/values-night/splash.xml` | `Theme.App.Starting` (core-splashscreen) |
+| `res/drawable/ic_splash.xml` | splash icon (the glyph; the system scales it into the 240dp splash icon area) |
+| `res/values/splash.xml` | `Theme.App.Starting` (core-splashscreen) |
 | `res/drawable/ic_stat_notification.xml` | white notification icon |
-| `res/values/colors.xml` | brand colors |
+| `res/values/colors.xml`, `res/values-night/colors.xml` | brand colors, splash backgrounds (light/dark) |
 | `.../theme/BrandColors.kt` | brand seed colors for the Compose theme |
 | `branding/out/play_store_icon_512.png` | Play Console hi-res icon (512×512 PNG; Play applies its own mask) |
 | `branding/out/preview.png` | a contact sheet for human or agent review |
